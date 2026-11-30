@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# 管理用ファイルはクロール禁止
+Disallow: /taikodou/api/
+Disallow: /taikodou/uploads/
+
+# サイトマップの場所を明示
+Sitemap: https://www.taikodou.com/sitemap.xml
+
+# 主要クローラーへの個別設定
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# AIクローラーへの設定（学習には使わせないがインデックスは許可）
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /

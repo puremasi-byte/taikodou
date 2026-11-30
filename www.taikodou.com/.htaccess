@@ -1,0 +1,25 @@
+RewriteEngine On
+
+# 1. ループ防止：すでにHTTPSかつwwwありなら何もしない
+RewriteCond %{HTTPS} on
+RewriteCond %{HTTP_HOST} ^www\.taikodou\.com$ [NC]
+RewriteRule ^ - [L]
+
+# 2. wwwなしをwwwありに統一
+RewriteCond %{HTTP_HOST} ^taikodou\.com [NC]
+RewriteRule ^(.*)$ https://www.taikodou.com/$1 [R=301,L]
+
+# 3. HTTPをHTTPSに統一（複数の判定方法でループを回避）
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{ENV:HTTPS} !on
+RewriteRule ^(.*)$ https://www.taikodou.com/$1 [R=301,L]
+
+# 4. 旧/taikodou/パスを新URLに301リダイレクト
+RewriteRule ^taikodou/(.*)$ /$1 [R=301,L]
+
+# 5. APIファイルへの直接アクセスをトップページへ301リダイレクト
+RewriteRule ^(blog|contact|sitedata|tips|holidays)\.php$ / [R=301,L]
+
+# 6. uploadsディレクトリへの直接アクセスをトップページへ301リダイレクト
+RewriteRule ^uploads/?$ / [R=301,L]
