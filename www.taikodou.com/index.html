@@ -1642,7 +1642,18 @@ function sbFetch(method, path, body){
     return false;
   }
 
+  // 内閣府公表の2027年の国民の祝日・休日（3/22は振替休日）
+  // https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+  var HOLIDAYS_2027 = [
+    '1/1', '1/11', '2/11', '2/23', '3/21', '3/22', '4/29',
+    '5/3', '5/4', '5/5', '7/19', '8/11', '9/20', '9/23',
+    '10/11', '11/3', '11/23'
+  ];
+
   function isJapaneseHoliday(date){
+    if(date.getFullYear() === 2027){
+      return HOLIDAYS_2027.indexOf((date.getMonth()+1)+'/'+date.getDate()) !== -1;
+    }
     if(isJapaneseHolidayRaw(date)) return true;
     // 振替休日（祝日が日曜→翌月曜）
     if(date.getDay()===1){
